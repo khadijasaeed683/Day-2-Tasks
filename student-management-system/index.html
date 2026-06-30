@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Student Management System</h1>
+
+    <!-- Add / Edit Form -->
+    <div class="form-card">
+      <h2 id="formTitle">Add New Student</h2>
+      <form id="studentForm">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Full Name" required />
+          <input type="number" id="age" placeholder="Age" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="grade" placeholder="Grade (e.g., A, B+)" required />
+          <input type="email" id="email" placeholder="Email (optional)" />
+        </div>
+        <div class="form-row buttons">
+          <button type="submit" id="submitBtn">Add Student</button>
+          <button type="button" id="cancelEditBtn" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by name, email, or ID..." />
+      <button id="searchBtn">🔍 Search</button>
+      <button id="clearSearchBtn">Clear</button>
+    </div>
+
+    <!-- Student Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Grade</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

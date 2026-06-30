@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flowboard — Kanban Task Board</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <h1>Flowboard</h1>
+    </div>
+    <button id="addTaskBtn" class="btn btn-primary">
+      <span class="icon">+</span> New Task
+    </button>
+  </header>
+
+  <!-- ===== Board ===== -->
+  <!-- Each .column is a drop zone. Columns are generated from data, but
+       the structure below provides the default three lanes. -->
+  <main class="board" id="board">
+
+    <section class="column" data-status="todo">
+      <header class="column-header">
+        <h2>To Do</h2>
+        <span class="task-count" id="count-todo">0</span>
+      </header>
+      <div class="task-list" id="list-todo" data-status="todo"></div>
+    </section>
+
+    <section class="column" data-status="inprogress">
+      <header class="column-header">
+        <h2>In Progress</h2>
+        <span class="task-count" id="count-inprogress">0</span>
+      </header>
+      <div class="task-list" id="list-inprogress" data-status="inprogress"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <header class="column-header">
+        <h2>Done</h2>
+        <span class="task-count" id="count-done">0</span>
+      </header>
+      <div class="task-list" id="list-done" data-status="done"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== New Task Modal ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <form class="modal" id="taskForm">
+      <h2>Create Task</h2>
+
+      <label for="taskTitle">Title</label>
+      <input type="text" id="taskTitle" placeholder="e.g. Design login screen" required maxlength="60" />
+
+      <label for="taskDesc">Description</label>
+      <textarea id="taskDesc" placeholder="Optional details..." maxlength="200"></textarea>
+
+      <label for="taskPriority">Priority</label>
+      <select id="taskPriority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelTaskBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Live region for drag/drop + mutation announcements (a11y) -->
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

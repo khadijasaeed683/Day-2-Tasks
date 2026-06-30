@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Product Dashboard</h1>
+
+    <!-- Statistics Cards (Flex) -->
+    <div class="stats-flex" id="statsFlex">
+      <div class="stat-card"><span>Total Products</span><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><span>Total Value</span><strong id="statValue">$0</strong></div>
+      <div class="stat-card"><span>Average Price</span><strong id="statAvg">$0</strong></div>
+      <div class="stat-card"><span>Most Expensive</span><strong id="statMost">$0</strong></div>
+      <div class="stat-card"><span>Any > $1000?</span><strong id="statSome">No</strong></div>
+      <div class="stat-card"><span>All in Stock?</span><strong id="statEvery">No</strong></div>
+    </div>
+
+    <!-- Controls (Flex) -->
+    <div class="controls-flex">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <select id="sortSelect">
+        <option value="none">Sort by...</option>
+        <option value="price-asc">Price (Low to High)</option>
+        <option value="price-desc">Price (High to Low)</option>
+      </select>
+      <button id="reverseBtn">Reverse Order</button>
+      <button id="resetBtn">Reset Filters</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price ($)</th>
+            <th>Rating</th>
+            <th>Stock</th>
+            <th>Tags</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+          <tr><td colspan="8">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
